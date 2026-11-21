@@ -144,5 +144,5 @@ gets it, so that alone is not a regression. The README's screenshots are
 
 ## Commits
 
-Follow `.claude/skills/commit/SKILL.md`: `type: subject` in English without a scope, and no
+Write commit messages as `type: subject` in English without a scope, and with no
 `Co-Authored-By` trailer.
