@@ -74,7 +74,7 @@ val abiTargets =
 android {
     namespace = "io.github.eggplants.maydo"
     compileSdk {
-        version = release(37)
+        version = release(37) { minorApiLevel = 1 }
     }
     // Builds the yt-dlp launcher (native/ytdlp.c); the same NDK as the F-Droid recipe asks for.
     ndkVersion = "28.2.13676358"

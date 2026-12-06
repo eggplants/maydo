@@ -1,9 +1,12 @@
+# 2026.11.9 is the first mise that installs a .jar from aqua behind a `java -jar` wrapper.
+min_version = "2026.11.9"
+
 [tools]
 "aqua:azu/dockerfile-pin" = "latest"
 claude = "latest"
 java = "temurin-21"
 ktlint = "latest"
-# A bare jar: run it with `java -jar`, as {{vars.ktfmt}} does.
+# A jar: mise puts a `ktfmt` wrapper that runs it with `java -jar` on PATH.
 "aqua:Kotlin/ktfmt" = "latest"
 pinact = "latest"
 usage = "latest"
@@ -11,7 +14,7 @@ usage = "latest"
 [vars]
 # Settings come from .editorconfig. Pass --dry-run --set-exit-if-changed to check.
 ktfmt = """git ls-files -z --cached --others --exclude-standard '*.kt' '*.kts' | xargs -0 \
-java -jar "$(mise where aqua:Kotlin/ktfmt)/ktfmt" --kotlinlang-style --enable-editorconfig --quiet"""
+ktfmt --kotlinlang-style --enable-editorconfig --quiet"""
 
 [tasks.build]
 description = "Assemble the debug APKs (needs NDK r28c for the yt-dlp launcher)"
