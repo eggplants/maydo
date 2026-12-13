@@ -9,6 +9,14 @@
 [gh-release-badge]: <https://img.shields.io/github/v/release/eggplants/maydo?color=white>
 [gh-release]: <https://github.com/eggplants/maydo/releases/latest>
 
+[<img
+  src="https://f-droid.org/badge/get-it-on.png"
+  alt="Get it on F-Droid"
+  height="80" />
+](
+  <https://egpl.dev/maydo/fdroid/repo>
+)
+
 An Android video player built on [mpv] with [yt-dlp] inside: open a file, or give it the URL of a
 web page, and yt-dlp finds the stream that mpv plays.
 

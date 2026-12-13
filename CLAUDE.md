@@ -131,6 +131,36 @@ at most). Prebuilt native code from Maven is accepted as in other apps there (mp
 Seal's youtubedl-android); the yt-dlp zipapp is downloaded by Gradle and checked against its
 SHA-256. Dependencies must stay free software: no Google Play services or Firebase.
 
+### Self-hosted F-Droid repository
+
+`.github/workflows/pages.yml` also publishes `fdroid/repo` on GitHub Pages (the site is on the
+custom domain `egpl.dev/maydo`; the repository's Pages source must be "GitHub Actions", not a
+branch). A Pages site is deployed whole, so the README and the repository are built in one job: a
+second workflow that deploys would overwrite the other's site. It runs on pushes to the files it
+reads (README, `fastlane/metadata/android/`, `fdroid/metadata/`) and when `release.yml` completes
+(`workflow_run`: `release.yml` creates the release with `GITHUB_TOKEN`, which starts no workflow,
+so there is no `release` trigger).
+
+- It downloads the latest release's **universal** APK (checked against `SHA256SUMS`, which lists
+  every APK, hence `--ignore-missing`) and does not build one. Only the latest, since it is 130 MB
+  and a Pages site may not exceed 1 GB. Only the universal one: the ABI APKs of a release share
+  its versionCode, and with several compatible APKs of one versionCode F-Droid may install any of
+  them, a 32-bit build on a 64-bit phone included. The recipe's `10 * code + n` versionCodes need
+  `maydo.abi` builds, which the release does not make. It is the release's APK as it is, so the
+  in-app updater is in it too (no `maydo.noSelfUpdate`), next to F-Droid's updates.
+- `fdroid update` (fdroidserver from PyPI with pipx, pinned in the workflow; it finds `apksigner`
+  through `ANDROID_HOME` and fails without it) signs the index with the release key, the same
+  `MAYDO_KEYSTORE_*` secrets. The repository's fingerprint is therefore the APK's certificate
+  SHA-256 (`apksigner verify --print-certs`, 64 hex digits), which the README's badge carries. The
+  passwords reach fdroid through `{env: ...}` in `config.yml`, never on disk.
+- The static fields come from `fdroid/metadata/*.yml`, the recipe for fdroiddata, minus `Builds`
+  and `CurrentVersion*`, which are written from the tag (so the code is the tag's `<c>`, not the
+  recipe's `10c+n`). They must follow the APK: a `CurrentVersionCode` below its versionCode makes
+  F-Droid offer that APK as a beta only, and `whatsNew` needs a `Builds` entry for it. The texts,
+  screenshots and changelogs are fastlane's: the tag's code needs `changelogs/<c>.txt`.
+- `repo_url` is forced to `https://`: `configure-pages` reports `http://` while the repository's
+  "Enforce HTTPS" is off, and the URL is baked into the signed index.
+
 ## Testing conventions
 
 JVM unit tests in `app/src/test/java/io/github/eggplants/maydo/` cover the pure logic
