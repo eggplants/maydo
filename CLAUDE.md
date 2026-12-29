@@ -31,7 +31,13 @@ mise run test                          # ./gradlew test (JVM unit tests)
 mise run format                        # ktlint --format, then ktfmt
 mise run lint                          # ktlint + ktfmt check + Android Lint
 mise run ci                            # what CI runs
+mise run renovate-validate             # check .github/renovate.json
+mise run renovate-dry-run              # report what Renovate would raise, changing nothing
 ```
+
+Renovate (`.github/renovate.json`) raises the action digests, the tools in `mise.toml`, and the
+Gradle plugins, the libraries in `gradle/libs.versions.toml` and the wrapper once a month. It
+leaves a tool set to `latest` alone, so `mise.toml` names a version for each.
 
 Kotlin style is godlo's: `.editorconfig`, ktfmt (`--kotlinlang-style`, 100 columns) owns the
 layout and runs last, ktlint with `android_studio` style checks the rest.
