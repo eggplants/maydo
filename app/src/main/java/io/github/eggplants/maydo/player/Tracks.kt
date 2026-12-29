@@ -46,7 +46,9 @@ object Tracks {
         val array = runCatching { Json.parseToJsonElement(json).jsonArray }.getOrNull()
         return array.orEmpty().mapNotNull { element ->
             val o = element as? JsonObject ?: return@mapNotNull null
+
             fun str(key: String) = o[key]?.jsonPrimitive?.contentOrNull
+
             fun int(key: String) = o[key]?.jsonPrimitive?.intOrNull
             val type =
                 when (str("type")) {
