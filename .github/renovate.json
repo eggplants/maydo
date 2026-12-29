@@ -27,6 +27,24 @@
       "groupName": "gradle"
     },
     {
+      "description": "Mend's hosted Renovate gets HTTP 429 from Maven Central, and one failed lookup holds back every group in the repository: the Gradle dependencies are looked up on Google's mirror of Maven Central instead, next to Google's Maven repository.",
+      "matchManagers": ["gradle"],
+      "registryUrls": [
+        "https://dl.google.com/android/maven2/",
+        "https://maven-central.storage-download.googleapis.com/maven2/"
+      ]
+    },
+    {
+      "description": "The plugins also come from the Gradle Plugin Portal, as settings.gradle.kts says. The portal passes what it does not host on to Maven Central, so a plugin published only there is found on the mirror.",
+      "matchManagers": ["gradle"],
+      "matchDepTypes": ["plugin"],
+      "registryUrls": [
+        "https://dl.google.com/android/maven2/",
+        "https://maven-central.storage-download.googleapis.com/maven2/",
+        "https://plugins.gradle.org/m2/"
+      ]
+    },
+    {
       "description": "ghcr.io, quay.io, gcr.io and mcr.microsoft.com give no release date, which minimumReleaseAge waits on: their images would never come up, so they go ahead as soon as they are out, as with Dependabot.",
       "matchDatasources": ["docker"],
       "matchPackageNames": [
