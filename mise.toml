@@ -4,7 +4,7 @@ min_version = "2026.11.9"
 [tools]
 "aqua:azu/dockerfile-pin" = "1.7.0"
 claude = "2.1.358"
-java = "temurin-21"
+java = "temurin-25"
 ktlint = "2.0.0"
 # A jar: mise puts a `ktfmt` wrapper that runs it with `java -jar` on PATH.
 "aqua:Kotlin/ktfmt" = "0.65.1"
