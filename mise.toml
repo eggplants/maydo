@@ -2,12 +2,10 @@
 min_version = "2026.11.9"
 
 [tools]
-"aqua:azu/dockerfile-pin" = "1.7.0"
 java = "temurin-25"
 ktlint = "2.0.0"
 # A jar: mise puts a `ktfmt` wrapper that runs it with `java -jar` on PATH.
 "aqua:Kotlin/ktfmt" = "0.65.1"
-pinact = "5.0.2"
 usage = "7.7.0"
 
 [vars]
@@ -55,14 +53,6 @@ run = "./gradlew lint"
 [tasks.lint]
 description = "Run every linter"
 depends = ["lint:kt", "lint:android"]
-
-[tasks.pin]
-description = "Pin GitHub Actions to full commit SHAs"
-run = "pinact run"
-
-[tasks."pin:check"]
-description = "Verify GitHub Actions are pinned to full commit SHAs"
-run = "pinact run --check --verify-comment"
 
 [tasks.pre-commit]
 description = "Run checks on pre-commit"

@@ -114,7 +114,7 @@ tag (`git describe`); without tags it is `0.0.0` / `1`. The in-app updater compa
 versionCodes with the tag of the latest GitHub release, so bump the code on every tag. Pushing
 such a tag runs `.github/workflows/release.yml`, which signs with the `MAYDO_*` secrets and
 attaches `maydo-<version>-<abi>.apk` (and `-universal.apk`); `Versions.pickApk` relies on those
-names. Actions are pinned to full commit SHAs (`mise run pin`).
+names. Actions are pinned to full commit SHAs (`pinact run`).
 
 ### F-Droid
 
