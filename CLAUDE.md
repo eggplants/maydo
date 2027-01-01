@@ -31,8 +31,6 @@ mise run test                          # ./gradlew test (JVM unit tests)
 mise run format                        # ktlint --format, then ktfmt
 mise run lint                          # ktlint + ktfmt check + Android Lint
 mise run ci                            # what CI runs
-mise run renovate-validate             # check .github/renovate.json
-mise run renovate-dry-run              # report what Renovate would raise, changing nothing
 ```
 
 Renovate (`.github/renovate.json`) raises the action digests, the tools in `mise.toml`, and the
